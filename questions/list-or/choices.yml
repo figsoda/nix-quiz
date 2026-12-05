@@ -1,0 +1,18 @@
+answer: |
+  [
+    [ «lambda id» ]
+    [ «lambda or» "else" ]
+  ]
+wrong:
+  - '[ [ «lambda id» ] [ "or" ] ]'
+  - |
+    [
+      [ «lambda id» ]
+      [ «lambda id» «lambda or» "else" ]
+    ]
+  - |
+    [
+      [ «lambda id» «lambda or» "else" ]
+      [ «lambda id» «lambda or» "else" ]
+    ]
+  - syntax error

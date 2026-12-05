@@ -1,0 +1,41 @@
+{% macro link(label, path) -%}
+<button
+  aria-label="copy link to {{ label }}"
+  class="copy icon"
+  data-url="{{ path }}"
+  title="copy link to {{ label }}"
+></button>
+{%- endmacro %}
+
+<h1>
+  <a href="https://github.com/figsoda">figsoda</a>
+  <span class="title-part">
+    <span class="slash">/</span>
+    <a href="https://github.com/figsoda/nix-quiz">nix-quiz</a>{{ link("nix-quiz", ".") }}
+  </span>
+  <span class="title-part">
+    <span class="slash">/</span>
+    {{ name }}{{ link(name, name ~ '/') }}
+  </span>
+</h1>
+
+<div class="code-block">
+  <pre><code>{{ expr|safe }}</code></pre>
+  <button aria-label="copy code" class="copy icon" title="copy code"></button>
+</div>
+
+<fieldset>
+  <legend>what does this evaluate to?</legend>
+
+  {% for choice in [choices.answer] + choices.wrong %}
+  <label>
+    {% set result = "correct" if loop.first else "incorrect" %}
+    <input aria-controls="explanation" name="answer" type="radio" value="{{ result }}" />
+    <span class="letter"></span>
+    <code>{{ highlight_answer(choice)|safe }}</code>
+    <span aria-label="{{ result }}" class="icon {{ result }}" role="img"></span>
+  </label>
+  {% endfor %}
+</fieldset>
+
+<div hidden id="explanation" tabindex="-1">{{ explanation|safe }}</div>

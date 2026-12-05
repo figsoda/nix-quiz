@@ -1,0 +1,5 @@
+answer: '[ "a b" "a b" "a  b" ]'
+wrong:
+  - '[ "a b" "a  b" "a   b" ]'
+  - '[ "a b" "a  b" "a  b" ]'
+  - '[ "a b" "a b" "a b" ]'

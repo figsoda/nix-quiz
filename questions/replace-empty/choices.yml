@@ -1,0 +1,6 @@
+answer: '[ "bab" "cb" ]'
+wrong:
+  - '[ "bab" "bcb" ]'
+  - '[ "bcb" "c" ]'
+  - '[ "bcb" "cb" ]'
+  - '[ "cb" "c" ]'

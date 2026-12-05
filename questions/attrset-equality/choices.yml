@@ -1,0 +1,5 @@
+answer: "[ false «error» ]"
+wrong:
+  - "[ «error» «error» ]"
+  - "[ «error» false ]"
+  - "[ false false ]"

@@ -1,0 +1,6 @@
+answer: "false"
+wrong:
+  - "«error»"
+  - "true"
+  - syntax error
+  - undefined variable

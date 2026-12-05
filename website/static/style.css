@@ -1,0 +1,373 @@
+@font-face {
+  font-display: swap;
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans.woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2");
+}
+
+:root {
+  --black: light-dark(#f2f2f2, #1f2227);
+  --blue: light-dark(#4078f2, #61afef);
+  --cyan: light-dark(#0184bc, #56b6c2);
+  --darker: light-dark(#fafafa, #101014);
+  --gray: light-dark(#dbdbdc, #2c323c);
+  --green: light-dark(#50a14f, #98c379);
+  --lightgray: light-dark(#737780, #5c6370);
+  --magenta: light-dark(#a626a4, #c678dd);
+  --orange: light-dark(#986801, #d19a66);
+  --red: light-dark(#e45649, #e06c75);
+  --white: light-dark(#383a42, #abb2bf);
+
+  background: var(--darker);
+  color: var(--white);
+  color-scheme: light dark;
+  font:
+    1rem/1.5 "IBM Plex Sans",
+    sans-serif;
+}
+
+body {
+  --sidebar-width: 0rem;
+  container-type: inline-size;
+  margin: 0;
+  padding-left: var(--sidebar-width);
+}
+body > button {
+  display: grid;
+  padding: 1.25rem;
+  place-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 2;
+}
+body > .icon::before,
+label .icon::before {
+  height: 1.25em;
+  width: 1.25em;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
+  max-width: 48rem;
+  min-height: 100dvh;
+  padding-inline: 1.25rem;
+}
+
+a {
+  color: inherit;
+}
+a:is(:hover, :focus-visible, [aria-current="page"]),
+button:enabled:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+
+button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  min-height: 2.375rem;
+  padding: 0.75rem;
+  text-box: trim-both cap alphabetic;
+}
+button:disabled {
+  color: var(--lightgray);
+  cursor: default;
+}
+
+code,
+pre {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9rem;
+}
+
+fieldset {
+  border: 0;
+  margin: 1.5rem 0 1rem;
+  min-width: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: normal;
+}
+h1 a {
+  text-decoration: none;
+}
+
+label,
+#sidebar a {
+  align-items: baseline;
+  display: flex;
+  gap: 0.625rem;
+}
+label {
+  cursor: pointer;
+  padding: 0.5rem 0.625rem;
+  position: relative;
+}
+label:has(:checked) {
+  font-weight: bold;
+}
+label:is(:hover, :focus-within) {
+  background: var(--black);
+}
+label code,
+#explanation code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+label [role="img"] {
+  align-self: center;
+  display: grid;
+  flex: none;
+  place-items: center;
+  visibility: hidden;
+  width: 1.5em;
+}
+label:has(:checked) [role="img"],
+#question:has(#explanation:not([hidden])) .correct {
+  visibility: visible;
+}
+
+legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+input[type="radio"] {
+  height: 0.0625rem;
+  opacity: 0;
+  position: absolute;
+  width: 0.0625rem;
+}
+input:focus-visible + .letter {
+  text-decoration: underline;
+}
+
+pre {
+  background: var(--black);
+  overflow: auto;
+  padding: 1.25rem;
+}
+
+.actions {
+  align-items: center;
+  background: var(--darker);
+  bottom: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto 1fr;
+  margin-top: auto;
+  padding: 1.25rem 0;
+  position: sticky;
+}
+.actions button {
+  background: var(--black);
+}
+.score {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  gap: 1rem;
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.code-block {
+  position: relative;
+}
+.code-block .copy {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+}
+
+.copy {
+  --icon: url("icons/copy.svg");
+  color: var(--lightgray);
+  display: flex;
+  min-height: 0;
+  padding: 0.25em;
+}
+.copy[data-url] {
+  --icon: url("icons/link.svg");
+  font-size: 0.8em;
+}
+.copy.copied,
+.icon[aria-label="correct"] {
+  --icon: url("icons/check.svg");
+}
+
+.icon[aria-label="correct"],
+label:has(.correct) input:checked + .letter {
+  color: var(--green);
+}
+
+.icon::before {
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  height: 1em;
+  mask: var(--icon) center / contain no-repeat;
+  vertical-align: middle;
+  width: 1em;
+}
+
+.icon[aria-label="incorrect"] {
+  --icon: url("icons/x.svg");
+}
+.err,
+.icon[aria-label="incorrect"],
+label:has(.incorrect) input:checked + .letter {
+  color: var(--red);
+}
+
+.cm {
+  color: var(--lightgray);
+  font-style: italic;
+}
+.k,
+.o,
+.ow {
+  color: var(--magenta);
+}
+.nf,
+.si {
+  color: var(--blue);
+}
+.mf,
+.mi,
+.no,
+.language-cpp .nb {
+  color: var(--orange);
+}
+.nb {
+  color: var(--cyan);
+}
+.s,
+.s2 {
+  color: var(--green);
+}
+
+.slash {
+  margin-inline: 0.25em 0.5em;
+}
+
+.title-part {
+  align-items: center;
+  display: inline-flex;
+}
+
+#next {
+  justify-self: end;
+}
+
+#explanation {
+  background: var(--black);
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+}
+#explanation > :first-child {
+  margin-top: 0;
+}
+#explanation > :last-child {
+  margin-bottom: 0;
+}
+
+#menu {
+  --icon: url("icons/chevron-right.svg");
+  left: 0;
+}
+#menu[aria-expanded="true"] {
+  --icon: url("icons/chevron-left.svg");
+}
+
+#question {
+  padding-top: 2rem;
+}
+@container (width <= 56rem) {
+  #question {
+    padding-top: 4rem;
+  }
+}
+
+#reset {
+  align-self: start;
+  background: var(--gray);
+  margin-top: auto;
+}
+#reveal {
+  justify-self: start;
+}
+
+#sidebar {
+  background: var(--black);
+  box-sizing: border-box;
+  inset: 0 auto 0 0;
+  overflow: auto;
+  padding: 4rem 1.25rem 1rem;
+  position: fixed;
+  width: var(--sidebar-width);
+  z-index: 1;
+}
+#sidebar:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+#sidebar ul {
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+}
+#sidebar a {
+  margin-inline: -0.5rem;
+  padding: 0.25rem 0.5rem;
+  text-decoration: none;
+}
+#sidebar a:is(:hover, :focus-visible) {
+  background: var(--gray);
+}
+#sidebar .icon {
+  color: var(--lightgray);
+}
+#sidebar [aria-label="incomplete"]::before {
+  visibility: hidden;
+}
+
+#theme {
+  --icon: url("icons/moon.svg");
+  right: 0;
+}
+#theme[data-theme="light"] {
+  --icon: url("icons/sun.svg");
+}
+
+@media (width > 36em) {
+  body:has(#sidebar:not([hidden])) {
+    --sidebar-width: 12em;
+  }
+}
+@media (width <= 36em) {
+  .actions {
+    gap: 0.5rem;
+  }
+  body:has(#sidebar:not([hidden])) {
+    overflow: hidden;
+  }
+  #sidebar {
+    width: 100%;
+  }
+  #sidebar:not([hidden]) ~ main {
+    visibility: hidden;
+  }
+}

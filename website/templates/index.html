@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <base href="{{ '..' if name else '.' }}" />
+
+    <!-- prettier-ignore -->
+    {% set title = 'nix-quiz / ' ~ name if name else 'nix-quiz' %}
+    {% set description = 'what does this evaluate to?' %}
+
+    <title>{{ title }}</title>
+
+    <meta content="{{ description }}" name="description" />
+    <meta name="fediverse:creator" content="@figsoda@hachyderm.io" />
+    <meta name="theme-color" content="#61afef" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:image" content="https://figsoda.github.io/nix-quiz/preview.png" />
+    <meta property="og:image:alt" content="nix-quiz: what does this evaluate to?" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:site_name" content="nix-quiz" />
+    <meta property="og:title" content="{{ title }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://figsoda.github.io/nix-quiz/{{ name ~ '/' if name }}" />
+
+    <link href="https://figsoda.github.io/nix-quiz/{{ name ~ '/' if name }}" rel="canonical" />
+    <link href="favicon.png" rel="icon" sizes="64x64" type="image/png" />
+
+    <script src="theme.js"></script>
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="quiz.js"></script>
+  </head>
+
+  <body>
+    <button
+      aria-controls="sidebar"
+      aria-expanded="false"
+      aria-label="expand sidebar"
+      class="icon"
+      id="menu"
+    ></button>
+
+    <nav aria-label="questions" hidden id="sidebar">
+      <ul>
+        {% for question in questions %}
+        <li>
+          <a
+            aria-current="{{ 'page' if question == name else 'false' }}"
+            data-name="{{ question }}"
+            href="{{ question }}/"
+          >
+            {{ question }}
+            <span aria-label="incomplete" class="icon" role="img"></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <button id="reset">reset</button>
+    </nav>
+
+    <button aria-label="switch theme" class="icon" id="theme"></button>
+
+    <main>
+      <noscript>this page requires javascript</noscript>
+
+      <div id="question" {% if not name %}data-nosnippet{% endif %}>
+        {% if name %}{% include "question.html" %}{% endif %}
+      </div>
+
+      <div class="actions">
+        {% set hidden = 'hidden' if not name %}
+        <button aria-controls="explanation" aria-expanded="false" id="reveal" {{ hidden }}>
+          reveal
+        </button>
+        <div class="score" role="status">
+          <span>
+            <span id="correct-count">0</span>
+            <span aria-label="correct" class="icon" role="img"></span>
+          </span>
+          <span>
+            <span aria-label="incorrect" class="icon" role="img"></span>
+            <span id="incorrect-count">0</span>
+          </span>
+        </div>
+        {% set disabled = 'disabled' if questions|length < 2 %}
+        <button id="next" {{ disabled }}>next</button>
+      </div>
+    </main>
+  </body>
+</html>
