@@ -171,6 +171,7 @@ function renderProgress() {
   correctCount.textContent = correct;
   incorrectCount.textContent = incorrect;
   reset.disabled = results.size === 0;
+  nextButton.textContent = results.size === links.length ? "next (repeat)" : "next";
 }
 
 async function visitQuestion(link, { replace = false, keepHomepageMetadata = false } = {}) {
