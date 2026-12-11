@@ -163,7 +163,8 @@ pre {
 
 .actions {
   align-items: center;
-  background: var(--darker);
+  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--darker) 75%, transparent);
   bottom: 0;
   display: grid;
   gap: 0.75rem;
